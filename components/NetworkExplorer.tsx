@@ -57,7 +57,7 @@ const TOUR_STEPS: TourStep[] = [
     target: '[data-tour="legend"]',
     inSidebar: true,
     title: "5. Read the map's key",
-    body: "Lines show relationships: a solid line is a grantee collaboration and a dashed line is funding. Thicker, darker lines are active relationships; thin ones are existing. A ringed circle is an MHM grantee, and a filled circle is a partner organization.",
+    body: "Lines show relationships: a solid line is a grantee collaboration and a dashed line is funding. Darker lines are active relationships; lighter ones are existing, and thicker lines start at a current grantee. A ringed circle is an MHM grantee, and a filled circle is a partner organization.",
   },
   {
     target: '[data-tour="connectivity"]',

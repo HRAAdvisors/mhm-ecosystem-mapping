@@ -73,11 +73,11 @@ export default function MethodologyPage() {
             purely a function of the graph&apos;s connections, not a map.
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
-            An organization&apos;s grantee status, used for both the legend
-            and the border weight below, is <strong>Current Grantee</strong>{" "}
+            An organization&apos;s grantee status, which drives the fill color
+            in the legend, is <span className="font-medium text-foreground">Current Grantee</span>{" "}
             if it holds an active 2026 MHM Digital Equity grant,{" "}
-            <strong>Past Grantee</strong> if it&apos;s an MHM grantee
-            without that active flag, and <strong>Not a Grantee</strong> for
+            <span className="font-medium text-foreground">Past Grantee</span> if it&apos;s an MHM grantee
+            without that active flag, and <span className="font-medium text-foreground">Not a Grantee</span> for
             an organization that only ever appears as a partner.
           </p>
           <ol className="mt-3 flex flex-col gap-3 text-sm text-muted-foreground">
@@ -90,27 +90,19 @@ export default function MethodologyPage() {
             </li>
             <li>
               <span className="font-medium text-foreground">
-                Border style
-              </span>{" "}
-              is solid if this is the only region where the organization
-              (or, for a grantee, the grantee itself) is on record as
-              operating, and dashed if it also operates in other regions,
-              so this region is one of several rather than a single home
-              base.
-            </li>
-            <li>
-              <span className="font-medium text-foreground">
                 Border weight
               </span>{" "}
-              is thicker for an MHM grantee and thinner for a partner
-              organization that has never itself been an MHM grantee.
+              is thick for an MHM grantee (current or past) and thin for a
+              partner organization that has never itself been an MHM
+              grantee. Every node border is solid.
             </li>
             <li>
               <span className="font-medium text-foreground">Line style</span>{" "}
               is solid for a grantee collaboration and dashed for a funding
-              relationship. Thicker, more opaque lines mark a
-              &quot;Strong/Active&quot; relationship; thinner, lighter
-              ones mark &quot;Weak/Existing.&quot;
+              relationship. Darker lines mark a &quot;Strong/Active&quot;
+              relationship and lighter ones a &quot;Weak/Existing&quot; one.
+              Lines are thicker when the connection starts at a current
+              grantee and thinner for everyone else.
             </li>
           </ol>
           <p className="mt-3 text-sm text-muted-foreground">

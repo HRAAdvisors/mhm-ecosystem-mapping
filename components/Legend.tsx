@@ -1,3 +1,5 @@
+import { GRANTEE_LINK_WIDTH } from "@/lib/colors";
+
 export function Legend() {
   return (
     <div className="flex flex-col gap-5 text-xs">
@@ -13,8 +15,16 @@ export function Legend() {
         <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           Relationship Strength
         </h3>
-        <LegendLine dash={null} width={2.4} opacity={0.85} label="Active" />
-        <LegendLine dash={null} width={1} opacity={0.45} label="Existing" />
+        <LegendLine dash={null} opacity={0.85} label="Active" />
+        <LegendLine dash={null} opacity={0.45} label="Existing" />
+      </div>
+
+      <div className="border-t border-border pt-4">
+        <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          Line Weight
+        </h3>
+        <LegendLine dash={null} width={GRANTEE_LINK_WIDTH.current} label="Current grantee connection" />
+        <LegendLine dash={null} width={GRANTEE_LINK_WIDTH.other} label="Other connection" />
       </div>
 
       <div className="border-t border-border pt-4">
