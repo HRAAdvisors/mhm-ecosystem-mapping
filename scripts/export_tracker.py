@@ -95,7 +95,7 @@ REGION_LABELS = {
     "F": "Region F — Medina-Atascosa-Guadalupe",
     "G": "Region G — Victoria / Coastal Plains",
     "H": "Region H — Corpus Christi / Coastal Bend",
-    "I": "Region I",
+    "I": "Region I — Jim Wells-Kleberg-Live Oak",
     "J": "Region J — South Texas / Rio Grande Valley",
     "K": "Region K — Tri-County (Laredo)",
     "L": "Region L — Mid-Border Region",
