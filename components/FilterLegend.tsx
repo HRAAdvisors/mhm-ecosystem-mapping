@@ -59,7 +59,7 @@ export function FilterLegend({
             !isCategory ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
           }`}
         >
-          Grantee Status
+          DE Grantee Status
         </button>
         <button
           type="button"
@@ -75,7 +75,7 @@ export function FilterLegend({
 
       <div className="mb-1.5 flex items-center justify-between gap-2">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          {isCategory ? "Organization Service Type" : "Grantee Status"}
+          {isCategory ? "Organization Service Type" : "DE Grantee Status"}
         </h3>
         <button
           type="button"

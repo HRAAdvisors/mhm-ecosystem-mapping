@@ -95,6 +95,7 @@ REGION_LABELS = {
     "F": "Region F — Medina-Atascosa-Guadalupe",
     "G": "Region G — Victoria / Coastal Plains",
     "H": "Region H — Corpus Christi / Coastal Bend",
+    "I": "Region I — Jim Wells-Kleberg-Live Oak",
     "J": "Region J — South Texas / Rio Grande Valley",
     "K": "Region K — Tri-County (Laredo)",
     "L": "Region L — Mid-Border Region",
@@ -315,7 +316,7 @@ def main():
 
     regions = [
         {"code": code, "label": REGION_LABELS.get(code, f"Region {code}")}
-        for code in sorted(present_codes)
+        for code in sorted(present_codes | set(REGION_LABELS))
     ]
 
     categories = sorted(

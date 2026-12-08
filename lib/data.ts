@@ -1,4 +1,5 @@
 import raw from "@/data/mhm-network.json";
+import activeGrants from "@/data/mhm-active-grants.json";
 import type { Graph, GraphNode, RegionMeta, TrackerDataset, TrackerRow } from "./types";
 
 const dataset = raw as TrackerDataset;
@@ -123,17 +124,22 @@ function lookupSubsector(name: string): string | null {
   return null;
 }
 
-/** Whether `name` holds an MHM grant outside the Digital Equity program,
- *  found the same way `lookupSubsector` finds a category: from any row
- *  where it appears as the "Organization" column, since that's where this
- *  is recorded. Null if the tracker never says either way for this name. */
-function lookupOtherMhmGrantee(name: string): boolean | null {
-  for (const row of ALL_ROWS) {
-    if (row.organization === name && row.otherMhmGranteeStatus) {
-      return row.otherMhmGranteeStatus === "Grantee";
-    }
-  }
-  return null;
+/** Ignores capitalization, punctuation, parenthetical expansions, and filler
+ *  words like "Inc." or "The" so "Latinitas, Inc." matches "Latinitas" and
+ *  "PILLAR (People with Ideas...)" matches "PILLAR" on the grants list. */
+function grantNameKey(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, "")
+    .replace(/\b(inc|llc|the|of)\b/g, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+const ACTIVE_GRANT_KEYS = new Set(activeGrants.organizations.map(grantNameKey));
+
+/** Whether `name` appears on MHM's "All Active Grants 2026" list. */
+function lookupOtherMhmGrantee(name: string): boolean {
+  return ACTIVE_GRANT_KEYS.has(grantNameKey(name));
 }
 
 interface FundingInfo {
@@ -198,7 +204,14 @@ function lookupFunding(name: string): FundingInfo | null {
  *  Region J, but an old partner's row still cited "San Antonio / Central
  *  Texas area" for it). Falls back to the current region's label if the
  *  tracker doesn't cite anything for it. */
+const SERVICE_AREA_OVERRIDES: Record<string, string> = {
+  "MHP Salud": "Maverick",
+  "Communities Unlimited, Inc.": "Maverick",
+};
+
 function lookupServiceArea(name: string, regionLabel: string): string {
+  const override = SERVICE_AREA_OVERRIDES[name];
+  if (override) return override;
   for (const row of ALL_ROWS) {
     if (row.organization === name && row.organizationCounty) return `${row.organizationCounty} County`;
   }

@@ -45,7 +45,7 @@ const TOUR_STEPS: TourStep[] = [
     target: '[data-tour="filters"]',
     inSidebar: true,
     title: "3. Color and filter the map",
-    body: "Switch the coloring between Grantee Status (their funding relationship with MHM) and Service Type (what an organization does). Click any item in the list to show or hide those organizations.",
+    body: "Switch the coloring between DE Grantee Status (their funding relationship with MHM) and Service Type (what an organization does). Click any item in the list to show or hide those organizations.",
   },
   {
     target: '[data-tour="size-mode"]',
@@ -73,7 +73,7 @@ const TOUR_STEPS: TourStep[] = [
     target: '[data-tour="panel"]',
     openPanel: true,
     title: "8. Read an organization's full profile",
-    body: "When a circle is selected, this panel shows its service type, grantee status, funding, primary service area, live KPI reporting pulled from grantee submissions, and every connection it has in this region.",
+    body: "When a circle is selected, this panel shows its service type, grantee status, funding, primary grant service area, live KPI reporting pulled from grantee submissions, and every connection it has in this region.",
   },
   {
     title: "You're all set",

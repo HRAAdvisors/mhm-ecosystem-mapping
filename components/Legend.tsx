@@ -22,11 +22,11 @@ export function Legend() {
           Node Border
         </h3>
         <div className="flex items-center gap-1.5 py-0.5">
-          <span className="inline-block h-3.5 w-3.5 rounded-full border-[2.5px] border-foreground/70" />
+          <span className="inline-block h-3.5 w-3.5 rounded-full border-[3px] border-foreground bg-muted" />
           <span className="text-foreground/80">MHM grantee</span>
         </div>
         <div className="flex items-center gap-1.5 py-0.5">
-          <span className="inline-block h-3.5 w-3.5 rounded-full bg-foreground/70" />
+          <span className="inline-block h-3.5 w-3.5 rounded-full border border-foreground/40 bg-muted" />
           <span className="text-foreground/80">Partner organization</span>
         </div>
       </div>

@@ -563,7 +563,7 @@ export function NetworkGraph({
       .attr("r", (d) => radius(d.id))
       .attr("fill", fillColor)
       .attr("stroke", "var(--foreground)")
-      .attr("stroke-width", (d) => (d.isGrantee ? 2.5 : 0.75))
+      .attr("stroke-width", (d) => (d.isGrantee ? 3.5 : 0.75))
       .attr("stroke-opacity", (d) => (d.isGrantee ? 1 : 0.4))
       .style("cursor", "pointer")
       .call(

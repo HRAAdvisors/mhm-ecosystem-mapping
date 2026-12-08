@@ -30,7 +30,7 @@ export default function MethodologyPage() {
             Collaboration network
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            For each of MHM&apos;s designated regions across its 76-county
+            For each of MHM&apos;s designated regions across its 74-county
             South Texas service area, the network shows two kinds of
             organizations: an MHM Digital Equity{" "}
             <span className="font-medium text-foreground">grantee</span> and
@@ -138,12 +138,6 @@ export default function MethodologyPage() {
             reported period&apos;s figure, and a period-by-period table
             covering individuals served, outreach events, and digital
             navigator sessions.
-          </p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            These figures come in live, not from the same tracker export as
-            the network itself, so a new survey submission can show up on
-            the dashboard within the hour without anyone having to update
-            anything by hand.
           </p>
         </section>
 

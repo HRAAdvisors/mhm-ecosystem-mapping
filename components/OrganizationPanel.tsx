@@ -34,13 +34,13 @@ export function OrganizationPanel({
       </div>
       <dl className="mt-2 space-y-1">
         <Row label="Organization Service Type" value={node.category} />
-        <Row label="Grantee Status" value={GRANTEE_STATUS_LABELS[node.granteeStatus]} />
+        <Row label="DE Grantee Status" value={GRANTEE_STATUS_LABELS[node.granteeStatus]} />
         {node.otherMhmGrantee !== null && (
-          <Row label="Other MHM Grantee Status" value={node.otherMhmGrantee ? "Grantee" : "Not a Grantee"} />
+          <Row label="Other MHM Grantee Status" value={node.otherMhmGrantee ? "Yes" : "No"} />
         )}
         {node.fundingAmount && <Row label="Grantee Funding" value={node.fundingAmount} />}
         {node.fundingYear && <Row label="Funding Year" value={node.fundingYear} />}
-        <Row label="Primary Service Area" value={node.serviceArea} />
+        <Row label="Primary Grant Service Area" value={node.serviceArea} />
       </dl>
       {node.activities.length > 0 && (
         <div className="mt-2">
